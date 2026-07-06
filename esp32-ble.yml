@@ -26,7 +26,7 @@ external_components:
 # Enable logging
 logger:
   baud_rate: 0
-#  level: VERY_VERBOSE
+  level: INFO
 
 
 # Enable Home Assistant API
@@ -50,9 +50,9 @@ wifi:
   power_save_mode: light
   reboot_timeout: 10min
   # Enable fallback hotspot (captive portal) in case wifi connection fails
-  ap:
-    ssid: "Esp32 Fallback Hotspot"
-    password: "poQi79qJNsAW"
+ # ap:
+ #   ssid: "Esp32 Fallback Hotspot"
+ #   password: "poQi79qJNsAW"
 
 captive_portal:
 
@@ -134,6 +134,7 @@ sensor:
       name: "bmp280 Room Temperature"
       accuracy_decimals: 2
       filters:
+      - offset: -0.82
       - filter_out: 0.0
       - median:
           window_size: 3
